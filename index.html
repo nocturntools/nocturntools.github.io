@@ -4,57 +4,169 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alertă furnizori pentru cabinete de contabilitate | Nocturn Tools</title>
-<meta name="description" content="Afli luni dimineață dacă un furnizor al clienților tăi a devenit inactiv, are TVA anulat, a intrat în insolvență sau are un dosar nou. Furnizorii se iau din exportul Excel sau din e-Factura. Primul raport este gratuit.">
+<meta name="description" content="Trimiți o listă de firme și primești un raport cu cele inactive, cu TVA anulat, cu capitaluri negative sau cu dosare. Primul raport este gratuit.">
+<meta property="og:title" content="Trimiți lista de firme. Primești înapoi cele cu probleme.">
+<meta property="og:description" content="ANAF, bilanțuri și portal.just.ro, într-un singur raport pentru cabinetul tău. Primul este gratuit.">
+<meta property="og:url" content="https://nocturntools.ro/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111a2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111a2e'/%3E%3Crect x='7' y='6' width='7' height='9' fill='%23384769'/%3E%3Crect x='18' y='6' width='7' height='9' fill='%23ffc94d'/%3E%3Crect x='7' y='18' width='7' height='9' fill='%23384769'/%3E%3Crect x='18' y='18' width='7' height='9' fill='%23384769'/%3E%3C/svg%3E">
 <style>
-  :root{--ink:#1b1f24;--muted:#5b6470;--line:#e3e6ea;--accent:#1f5f8b;--bg:#fafbfc}
-  *{box-sizing:border-box}
-  body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-  main{max-width:760px;margin:0 auto;padding:48px 20px 32px}
-  h1{font-size:2rem;line-height:1.25;margin:0 0 16px}
-  h2{font-size:1.25rem;margin:40px 0 12px}
-  p,li{color:var(--ink)}
-  .lead{font-size:1.1rem;color:var(--muted)}
-  ul{padding-left:20px}
-  li{margin:8px 0}
-  a.cta{display:inline-block;margin:20px 0 8px;padding:14px 22px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-weight:600}
-  a{color:var(--accent)}
-  .note{font-size:.9rem;color:var(--muted)}
-  footer{max-width:760px;margin:0 auto;padding:24px 20px 48px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+:root{--night:#111a2e;--pane:#2a3755;--ink:#18213a;--soft:#55607a;--line:#d5dbe7;--bg:#eef1f6;--paper:#fff;--lamp:#ffc94d;--red:#ff6b5e;--amber:#ffa53d;--blue:#6fb6ff;--violet:#c3a2ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,5.2vw,3.7rem);font-weight:700}
+h1 span{display:block}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700}
+h3{font-size:1.15rem;letter-spacing:-.01em;line-height:1.3}
+p{margin:0}
+a{color:#1d5fae}
+a:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:4px}
+.hero{background:var(--night);color:#fff;padding:24px 0 190px}
+.n{white-space:nowrap}
+.brand{font-weight:650;color:#fff;margin-bottom:64px}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.lead{font-size:1.2rem;color:#c4cde0;margin:24px 0 32px;max-width:34em}
+.cta{display:inline-block;background:var(--lamp);color:#1b1503;font-weight:700;font-size:1.08rem;text-decoration:none;padding:16px 28px;border-radius:8px;transition:background .15s}
+.cta:hover{background:#ffd873}
+.small{font-size:.92rem;color:#a9b5cd;margin-top:16px;max-width:36em}
+.small a{color:#fff}
+.win{display:block;width:100%;height:auto;fill:var(--pane)}
+.win .r{fill:var(--red)}.win .a{fill:var(--amber)}.win .b{fill:var(--violet)}.win .g{fill:var(--blue)}
+.cap{color:#c4cde0;font-size:.95rem;margin-top:18px}
+@media (prefers-reduced-motion:no-preference){
+ .win .r,.win .a,.win .b,.win .g{animation:on .5s both}
+ .win .r{animation-delay:.5s}.win .a{animation-delay:.9s}.win .b{animation-delay:1.3s}.win .g{animation-delay:1.7s}
+ @keyframes on{from{fill:var(--pane)}}
+}
+.sheet{background:var(--paper);border-radius:10px;margin-top:-130px;padding:36px 40px 32px;box-shadow:0 24px 60px -24px rgba(17,26,46,.45)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:20px}
+.top span{color:var(--soft);font-size:.95rem}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:.9rem;font-weight:600;color:var(--soft);padding:0 16px 10px 0}
+td{border-top:1px solid var(--line);padding:16px 16px 16px 0;vertical-align:top}
+td:nth-child(2){min-width:215px}
+td:first-child{font-weight:650;white-space:nowrap}
+td:last-child,th:last-child{padding-right:0}
+.dot{display:inline-block;width:10px;height:13px;border-radius:1.5px;margin-right:12px}
+section{padding:88px 0 0}
+section>h2{margin-bottom:32px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li:before{content:counter(s);display:block;font-size:2.6rem;font-weight:700;line-height:1;color:#9aa8c4;margin-bottom:14px}
+.steps p,.two p{margin-top:8px;color:var(--soft)}
+.offer{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden}
+.offer>div{padding:36px 40px 40px}
+.free{background:var(--night);color:#fff}
+.week{background:var(--paper)}
+.price{font-size:2.2rem;font-weight:700;letter-spacing:-.02em;margin:10px 0 18px;line-height:1.15}
+.offer ul{margin:0;padding-left:20px}
+.offer li{margin:8px 0}
+.free li{color:#d4dbea}
+.free .cta{margin-top:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px}
+.end{background:var(--night);color:#fff;margin-top:96px;padding:72px 0 40px}
+.end .cta{margin-top:28px}
+footer{border-top:1px solid #33405f;margin-top:64px;padding-top:24px;font-size:.86rem;color:#a9b5cd}
+footer a{color:#fff}
+@media(max-width:820px){
+ .brand{margin-bottom:40px}
+ .cols,.steps,.offer,.two{grid-template-columns:1fr}
+ .cols{gap:44px}.steps,.two{gap:32px}
+ .win{max-width:340px}
+ .sheet{padding:26px 22px 22px}
+ .offer>div{padding:28px 24px 32px}
+ section{padding-top:64px}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{display:block;border-top:1px solid var(--line);padding:14px 0}
+ td{display:block;border:0;padding:2px 0}
+ td:last-child{color:var(--soft)}
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>Afli luni dimineață dacă un furnizor al clienților tăi a devenit inactiv. Nu la control.</h1>
-  <p class="lead">Pentru cabinete de contabilitate. Trimiți lista de furnizori (export Excel din SAGA, WinMentor sau ce folosești), iar noi îi verificăm la ANAF, în bilanțuri și pe portal.just.ro (<a href="#surse">vezi acoperirea</a>). Primul raport este gratuit. Apoi, dacă vrei, verificăm lista în fiecare săptămână și te anunțăm pe email.</p>
-  <a class="cta" href="mailto:contact@nocturntools.ro?subject=Vreau%20raportul%20gratuit%20-%20Alerta%20furnizori&body=Nume%20cabinet%3A%0ANum%C4%83r%20aproximativ%20de%20clien%C8%9Bi%3A%0ADe%20unde%20a%C8%9Bi%20aflat%20de%20noi%3A">Vreau raportul gratuit</a>
-  <p class="note">Butonul deschide un email gata completat. Dacă nu se deschide, scrie-ne la <a href="mailto:contact@nocturntools.ro">contact@nocturntools.ro</a>. Îți răspundem în 24 de ore, în zilele lucrătoare.</p>
+<header class="hero"><div class="w">
+  <p class="brand">Nocturn Tools</p>
+  <div class="cols">
+    <div>
+      <h1><span>Trimiți lista de firme.</span> <span>Primești înapoi cele cu probleme.</span></h1>
+      <p class="lead">Pentru cabinete de contabilitate. Verificăm toate firmele din listă la ANAF, în bilanțuri și pe portal.just.ro și îți trimitem un singur raport, pe email.</p>
+      <a class="cta" href="mailto:contact@nocturntools.ro?subject=Vreau%20raportul%20gratuit%20-%20Alert%C4%83%20furnizori&amp;body=Nume%20cabinet%3A%0ANum%C4%83r%20aproximativ%20de%20clien%C8%9Bi%3A%0ADe%20unde%20a%C8%9Bi%20aflat%20de%20noi%3A">Vreau raportul gratuit</a>
+      <p class="small">Butonul deschide un email gata completat. Dacă nu se deschide, scrie-ne la <a href="mailto:contact@nocturntools.ro">contact@nocturntools.ro</a>. Îți răspundem în 24 de ore, în zilele lucrătoare.</p>
+    </div>
+    <div>
+      <svg class="win" viewBox="0 0 393 353" role="img" aria-label="Exemplu: 300 de firme verificate, 9 semnalate"><defs><pattern id="p" width="100" height="72" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="13" height="17" rx="1.5"/><rect x="20" y="0" width="13" height="17" rx="1.5" opacity="0.6"/><rect x="40" y="0" width="13" height="17" rx="1.5" opacity="0.8"/><rect x="60" y="0" width="13" height="17" rx="1.5"/><rect x="80" y="0" width="13" height="17" rx="1.5" opacity="0.7"/><rect x="0" y="24" width="13" height="17" rx="1.5" opacity="0.75"/><rect x="20" y="24" width="13" height="17" rx="1.5"/><rect x="40" y="24" width="13" height="17" rx="1.5" opacity="0.55"/><rect x="60" y="24" width="13" height="17" rx="1.5" opacity="0.85"/><rect x="80" y="24" width="13" height="17" rx="1.5"/><rect x="0" y="48" width="13" height="17" rx="1.5"/><rect x="20" y="48" width="13" height="17" rx="1.5" opacity="0.8"/><rect x="40" y="48" width="13" height="17" rx="1.5"/><rect x="60" y="48" width="13" height="17" rx="1.5" opacity="0.6"/><rect x="80" y="48" width="13" height="17" rx="1.5" opacity="0.9"/></pattern></defs><rect width="393" height="353" fill="url(#p)"/><rect class="r" x="140" y="48" width="13" height="17" rx="1.5"/><rect class="r" x="260" y="144" width="13" height="17" rx="1.5"/><rect class="a" x="160" y="96" width="13" height="17" rx="1.5"/><rect class="a" x="240" y="240" width="13" height="17" rx="1.5"/><rect class="b" x="220" y="192" width="13" height="17" rx="1.5"/><rect class="b" x="380" y="288" width="13" height="17" rx="1.5"/><rect class="b" x="80" y="24" width="13" height="17" rx="1.5"/><rect class="g" x="320" y="216" width="13" height="17" rx="1.5"/><rect class="g" x="20" y="336" width="13" height="17" rx="1.5"/></svg>
+      <p class="cap">Exemplu: 300 de firme verificate, 9 semnalate.</p>
+    </div>
+  </div>
+</div></header>
 
-  <h2>Ce primești</h2>
-  <ul>
-    <li><strong>Furnizorii, fără să-i scrii de mână.</strong> Îi luăm dintr-un export Excel din programul tău de contabilitate (SAGA, WinMentor etc.) sau din ZIP-urile e-Factura din SPV.</li>
-    <li><strong>Un email luni dimineață, doar cu probleme:</strong> furnizor devenit inactiv, reactivat sau cu TVA anulat, insolvență nouă, dosar nou în care firma e pârâtă, bilanț cu capitaluri proprii negative. Dacă ne trimiți facturile, îți spunem și care dintre ele sunt afectate, după data lor.</li>
-    <li><strong>Dovada pentru control:</strong> un PDF cu sursa oficială și ora verificării pentru fiecare furnizor semnalat.</li>
-    <li><strong>Fără cont, fără instalare.</strong> Trimiți fișierele pe email și primești alertele pe email.</li>
-  </ul>
+<main class="w">
+  <div class="sheet">
+    <div class="top"><h2>Așa arată problemele găsite</h2><span>Exemplu cu firme fictive</span></div>
+    <table>
+      <thead><tr><th>Firma</th><th>Ce am găsit</th><th>De ce contează</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:var(--red)"></span>Exemplu Alfa SRL</td><td>Inactivă la ANAF</td><td>Pentru facturile emise cât e inactivă, clientul tău nu deduce nici TVA-ul, nici cheltuiala, cu câteva excepții (art. 11 alin. (7) din Codul fiscal).</td></tr>
+        <tr><td><span class="dot" style="background:var(--amber)"></span>Exemplu Beta SRL</td><td>Cod de TVA anulat de ANAF</td><td>TVA-ul de pe facturile emise după anulare poate să nu fie deductibil.</td></tr>
+        <tr><td><span class="dot" style="background:var(--violet)"></span>Exemplu Gama SRL</td><td>Dosar de insolvență</td><td>Avansurile plătite și garanțiile pot fi greu de recuperat.</td></tr>
+        <tr><td><span class="dot" style="background:var(--blue)"></span>Exemplu Delta SRL</td><td>Capitaluri proprii negative</td><td>Datoriile firmei depășesc activele, după ultimul bilanț publicat.</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-  <h2>De ce contează</h2>
-  <p>Dacă furnizorul era inactiv la data facturii, clientul tău nu poate deduce nici TVA-ul, nici cheltuiala (art. 11 alin. (7) din Codul fiscal, cu câteva excepții). De obicei află la control.</p>
-  <p>Când furnizorul se reactivează, dreptul de deducere se poate recupera, dar numai dacă observi reactivarea. De aceea te anunțăm și atunci.</p>
+  <section>
+    <h2>Cum funcționează</h2>
+    <ol class="steps">
+      <li><h3>Trimiți lista pe email</h3><p>Un export Excel din SAGA, WinMentor sau ce folosești. Furnizori, clienți sau ambele, maximum 300 de firme.</p></li>
+      <li><h3>Verificăm fiecare firmă</h3><p>Starea la ANAF, codul de TVA, ultimul bilanț, dosarele și insolvențele.</p></li>
+      <li><h3>Primești raportul</h3><p>Un email cu problemele și un PDF cu sursa și ora verificării. Fără cont și fără instalare.</p></li>
+    </ol>
+  </section>
 
-  <h2>Cât costă</h2>
-  <p>Primul raport e gratuit, pe lista ta reală (maximum 300 de firme). Dacă vrei verificarea în fiecare săptămână, prețul pornește de la 99 lei pe lună, pentru un cabinet de până la aproximativ 50 de clienți. Fără contract pe termen lung.</p>
+  <section>
+    <h2>Cât costă</h2>
+    <div class="offer">
+      <div class="free">
+        <h3>Primul raport</h3>
+        <p class="price">Gratuit</p>
+        <ul><li>Pe lista ta reală, maximum 300 de firme</li><li>O singură verificare a listei</li><li>Fără nicio obligație după</li></ul>
+        <a class="cta" href="mailto:contact@nocturntools.ro?subject=Vreau%20raportul%20gratuit%20-%20Alert%C4%83%20furnizori&amp;body=Nume%20cabinet%3A%0ANum%C4%83r%20aproximativ%20de%20clien%C8%9Bi%3A%0ADe%20unde%20a%C8%9Bi%20aflat%20de%20noi%3A">Vreau raportul gratuit</a>
+      </div>
+      <div class="week">
+        <h3>Verificare în fiecare săptămână</h3>
+        <p class="price">de la 99 lei pe lună</p>
+        <ul><li>Pentru un cabinet de până la aproximativ 50 de clienți</li><li>Luni dimineață afli ce s-a schimbat: firme inactive sau reactivate, TVA anulat, dosare și insolvențe noi</li><li>Fără contract pe termen lung</li></ul>
+      </div>
+    </div>
+  </section>
 
-  <h2>Datele tale</h2>
-  <p>Facturile le folosim doar ca să aflăm furnizorii și să verificăm data fiecărei facturi, apoi le ștergem. Păstrăm lista de CUI-uri ca să putem verifica săptămânal. Dacă rămâi doar cu raportul gratuit, ștergem și lista, în cel mult 30 de zile. Pentru furnizorii persoane fizice autorizate verificăm doar statutul public de la ANAF. La cerere semnăm acordul de prelucrare a datelor (GDPR, art. 28). Emailul prin care te înscrii îl folosim doar ca să-ți răspundem și să-ți trimitem raportul. Nu îl dăm nimănui și îl ștergem la cerere.</p>
+  <section>
+    <h2>Ce verificăm și ce nu</h2>
+    <div class="two" id="surse">
+      <div><h3>Surse oficiale</h3><p>ANAF (plătitori de TVA, inactivi, e-Factura), bilanțurile publicate de Ministerul Finanțelor și portal.just.ro. ANAF și bilanțurile acoperă toată țara.</p></div>
+      <div><h3>Dosare: nu toate instanțele</h3><p>O parte din instanțe s-au mutat pe portal.csm1909.ro și nu mai publică dosare noi pe portal.just.ro. Acoperim zona curților de apel București, Cluj, Iași, Ploiești și Alba Iulia. Fiecare raport spune ce instanțe lipsesc.</p></div>
+      <div><h3>Dosare: ultimii 3 ani</h3><p>Portalul arată doar dosarele aflate pe rol și pe cele ieșite de pe rol în ultimii 3 ani. Cele mai vechi nu apar.</p></div>
+      <div><h3>Datorii la ANAF: nu</h3><p>Nu verificăm obligațiile fiscale restante ale firmelor.</p></div>
+    </div>
+  </section>
 
-  <h2 id="surse">Surse și acoperire</h2>
-  <p>ANAF (registrul plătitorilor de TVA, inactivi, e-Factura), bilanțurile publicate de Ministerul Finanțelor și portal.just.ro. Toate sunt surse publice oficiale. Le interogăm automat și păstrăm dovada.</p>
-  <p><strong>Ce nu acoperim încă:</strong> o parte din instanțe s-au mutat pe portalul nou, portal.csm1909.ro, și nu mai publică dosare noi pe portal.just.ro. Pentru dosare și insolvențe acoperim deocamdată instanțele din zona curților de apel București, Cluj, Iași, Ploiești și Alba Iulia. Îți scriem clar în fiecare raport ce instanțe lipsesc. Portalul afișează doar dosarele aflate pe rol și pe cele ieșite de pe rol în ultimii 3 ani, deci dosarele mai vechi nu apar. Verificările de la ANAF și din bilanțuri acoperă toată țara.</p>
-
-  <a class="cta" href="mailto:contact@nocturntools.ro?subject=Vreau%20raportul%20gratuit%20-%20Alerta%20furnizori&body=Nume%20cabinet%3A%0ANum%C4%83r%20aproximativ%20de%20clien%C8%9Bi%3A%0ADe%20unde%20a%C8%9Bi%20aflat%20de%20noi%3A">Vreau raportul gratuit</a>
+  <section>
+    <h2>Datele tale</h2>
+    <div class="two">
+      <div><h3>Ce păstrăm</h3><p>Dacă rămâi doar cu raportul gratuit, ștergem lista în cel mult 30 de zile. Pentru verificarea săptămânală păstrăm lista de CUI-uri. Emailul tău îl folosim doar ca <span class="n">să-ți</span> răspundem și <span class="n">să-ți</span> trimitem raportul. Nu îl dăm nimănui și îl ștergem la cerere.</p></div>
+      <div><h3>GDPR</h3><p>Pentru persoanele fizice autorizate verificăm doar statutul public de la ANAF. La cerere semnăm acordul de prelucrare a datelor (art. 28).</p></div>
+    </div>
+  </section>
 </main>
-<footer>
-  Nocturn Tools este operat de AVRAM A.N. ALEXANDRU-CRISTIAN PERSOANĂ FIZICĂ AUTORIZATĂ, CUI 52726392, nr. Registrul Comerțului F2025040916009, sediu: B-dul Bucureștii Noi nr. 136, parter, ap. 5, Sector 1, București. Contact: <a href="mailto:contact@nocturntools.ro">contact@nocturntools.ro</a>.
-</footer>
+
+<div class="end"><div class="w">
+  <h2>Ai o listă de furnizori la îndemână?</h2>
+  <a class="cta" href="mailto:contact@nocturntools.ro?subject=Vreau%20raportul%20gratuit%20-%20Alert%C4%83%20furnizori&amp;body=Nume%20cabinet%3A%0ANum%C4%83r%20aproximativ%20de%20clien%C8%9Bi%3A%0ADe%20unde%20a%C8%9Bi%20aflat%20de%20noi%3A">Vreau raportul gratuit</a>
+  <footer>Nocturn Tools este operat de AVRAM A.N. ALEXANDRU-CRISTIAN PERSOANĂ FIZICĂ AUTORIZATĂ, CUI 52726392, nr. Registrul Comerțului F2025040916009, sediu: B-dul Bucureștii Noi nr. 136, parter, ap. 5, Sector 1, București. Contact: <a href="mailto:contact@nocturntools.ro">contact@nocturntools.ro</a>.</footer>
+</div></div>
 </body>
 </html>
