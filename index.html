@@ -34,6 +34,10 @@ a:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:4
 .cta:hover{background:#ffd873}
 .small{font-size:.92rem;color:#a9b5cd;margin-top:16px;max-width:36em}
 .small a{color:#fff}
+.copy{font:inherit;font-weight:600;color:#fff;background:none;border:1px solid #a9b5cd;border-radius:6px;padding:3px 12px;margin:3px 0 3px 4px;cursor:pointer}
+.copy:hover{background:var(--pane)}
+.copy:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .win{display:block;width:100%;height:auto;fill:var(--pane)}
 .win .r{fill:var(--red)}.win .a{fill:var(--amber)}.win .b{fill:var(--violet)}.win .g{fill:var(--blue)}
 .cap{color:#c4cde0;font-size:.95rem;margin-top:18px}
@@ -97,7 +101,8 @@ footer a{color:#fff}
       <h1><span>Trimiți lista de firme.</span> <span>Primești înapoi cele cu probleme.</span></h1>
       <p class="lead">Pentru cabinete de contabilitate. Verificăm toate firmele din listă la ANAF, în bilanțuri și pe portal.just.ro și îți trimitem un singur raport, pe email.</p>
       <a class="cta" href="mailto:contact@nocturntools.ro?subject=Vreau%20raportul%20gratuit%20-%20Alert%C4%83%20furnizori&amp;body=Nume%20cabinet%3A%0ANum%C4%83r%20aproximativ%20de%20clien%C8%9Bi%3A%0ADe%20unde%20a%C8%9Bi%20aflat%20de%20noi%3A">Vreau raportul gratuit</a>
-      <p class="small">Butonul deschide un email gata completat. Dacă nu se deschide, scrie-ne la <a href="mailto:contact@nocturntools.ro">contact@nocturntools.ro</a>. Îți răspundem în 24 de ore, în zilele lucrătoare.</p>
+      <p class="small">Butonul deschide un email gata completat. Dacă nu se deschide, scrie-ne la <span class="n"><a id="adresa" href="mailto:contact@nocturntools.ro">contact@nocturntools.ro</a>.</span> <button class="copy" id="copy" type="button" hidden>Copiază adresa</button><br>Îți răspundem în 24 de ore, în zilele lucrătoare.</p>
+      <p class="vh" id="said" role="status"></p>
     </div>
     <div>
       <svg class="win" viewBox="0 0 393 353" role="img" aria-label="Exemplu: 300 de firme verificate, 9 semnalate"><defs><pattern id="p" width="100" height="72" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="13" height="17" rx="1.5"/><rect x="20" y="0" width="13" height="17" rx="1.5" opacity="0.6"/><rect x="40" y="0" width="13" height="17" rx="1.5" opacity="0.8"/><rect x="60" y="0" width="13" height="17" rx="1.5"/><rect x="80" y="0" width="13" height="17" rx="1.5" opacity="0.7"/><rect x="0" y="24" width="13" height="17" rx="1.5" opacity="0.75"/><rect x="20" y="24" width="13" height="17" rx="1.5"/><rect x="40" y="24" width="13" height="17" rx="1.5" opacity="0.55"/><rect x="60" y="24" width="13" height="17" rx="1.5" opacity="0.85"/><rect x="80" y="24" width="13" height="17" rx="1.5"/><rect x="0" y="48" width="13" height="17" rx="1.5"/><rect x="20" y="48" width="13" height="17" rx="1.5" opacity="0.8"/><rect x="40" y="48" width="13" height="17" rx="1.5"/><rect x="60" y="48" width="13" height="17" rx="1.5" opacity="0.6"/><rect x="80" y="48" width="13" height="17" rx="1.5" opacity="0.9"/></pattern></defs><rect width="393" height="353" fill="url(#p)"/><rect class="r" x="140" y="48" width="13" height="17" rx="1.5"/><rect class="r" x="260" y="144" width="13" height="17" rx="1.5"/><rect class="a" x="160" y="96" width="13" height="17" rx="1.5"/><rect class="a" x="240" y="240" width="13" height="17" rx="1.5"/><rect class="b" x="220" y="192" width="13" height="17" rx="1.5"/><rect class="b" x="380" y="288" width="13" height="17" rx="1.5"/><rect class="b" x="80" y="24" width="13" height="17" rx="1.5"/><rect class="g" x="320" y="216" width="13" height="17" rx="1.5"/><rect class="g" x="20" y="336" width="13" height="17" rx="1.5"/></svg>
@@ -170,7 +175,7 @@ footer a{color:#fff}
   <section>
     <h2>Datele tale</h2>
     <div class="two">
-      <div><h3>Ce păstrăm</h3><p>Dacă rămâi doar cu raportul gratuit, ștergem lista în cel mult 30 de zile. Pentru verificarea săptămânală păstrăm lista de CUI-uri. Emailul tău îl folosim doar ca <span class="n">să-ți</span> răspundem și <span class="n">să-ți</span> trimitem raportul. Nu îl dăm nimănui și îl ștergem la cerere.</p></div>
+      <div><h3>Ce păstrăm</h3><p>Dacă rămâi doar cu raportul gratuit, ștergem lista în cel mult 30 de zile. Pentru verificarea săptămânală păstrăm lista de CUI-uri. Emailul tău îl folosim doar ca <span class="n">să-ți</span> răspundem și <span class="n">să-ți</span> trimitem raportul. Nu îl dăm nimănui și îl ștergem la cerere.</p><p>Numărăm vizitele și apăsările pe butoane ca totaluri pe zi, fără cookie-uri; ca să nu numărăm același vizitator de două ori, păstrăm cel mult o zi un cod calculat din adresa IP, nu adresa în sine.</p></div>
       <div><h3>GDPR</h3><p>Pentru persoanele fizice autorizate verificăm doar statutul public de la ANAF. La cerere semnăm acordul de prelucrare a datelor (art. 28).</p></div>
     </div>
   </section>
@@ -181,5 +186,79 @@ footer a{color:#fff}
   <a class="cta" href="mailto:contact@nocturntools.ro?subject=Vreau%20raportul%20gratuit%20-%20Alert%C4%83%20furnizori&amp;body=Nume%20cabinet%3A%0ANum%C4%83r%20aproximativ%20de%20clien%C8%9Bi%3A%0ADe%20unde%20a%C8%9Bi%20aflat%20de%20noi%3A">Vreau raportul gratuit</a>
   <footer>Nocturn Tools este operat de AVRAM A.N. ALEXANDRU-CRISTIAN PERSOANĂ FIZICĂ AUTORIZATĂ, CUI 52726392, nr. Registrul Comerțului F2025040916009, sediu: B-dul Bucureștii Noi nr. 136, parter, ap. 5, Sector 1, București. Contact: <a href="mailto:contact@nocturntools.ro">contact@nocturntools.ro</a>. <a href="https://images.nocturntools.ro">Poze de produse din Excel, denumite după cod</a></footer>
 </div></div>
+<script>
+(function () {
+  var said = document.getElementById('said'), copy = document.getElementById('copy'), address = document.getElementById('adresa');
+  function say(text, visible) { said.className = visible ? 'small' : 'vh'; said.textContent = text; }
+
+  // Where the visit came from, as one word. The address of that page is never sent.
+  function source() {
+    var host = '';
+    try { host = new URL(document.referrer).hostname; } catch (e) {}
+    if (/(^|\.)(facebook\.com|fb\.com)$|^com\.facebook\./.test(host)) return 'facebook';
+    if (/^(www\.)?google\.[a-z]{2,3}(\.[a-z]{2})?$|^com\.google\.android\.googlequicksearchbox$/.test(host)) return 'google';
+    if (host === 'images.nocturntools.ro') return 'images';
+    if (host && host !== location.hostname) return 'other';
+    // The Facebook app often hides where the visit came from, but marks the link.
+    return /[?&]fbclid=/.test(location.search) || /\bFBA[NV]\//.test(navigator.userAgent) ? 'facebook' : 'direct';
+  }
+
+  // Totals per day only. Nothing waits for the answer, so the page works the same without the counter.
+  var counted = true;
+  function count(type, from) {
+    if (!counted || navigator.webdriver) return;
+    try {
+      fetch('https://images.nocturntools.ro/api/home-event', { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, body: JSON.stringify({ type: type, from: from }) }).catch(function () {});
+    } catch (e) {}
+  }
+
+  // Open the page once with #not-counted to leave this browser out of the totals; #counted undoes it.
+  function readMark() {
+    var hash = location.hash;
+    try {
+      if (hash === '#not-counted') localStorage.setItem('not-counted', '1');
+      if (hash === '#counted') localStorage.removeItem('not-counted');
+      counted = !localStorage.getItem('not-counted');
+    } catch (e) { counted = hash !== '#not-counted'; }
+    if (hash !== '#not-counted' && hash !== '#counted') return;
+    history.replaceState(null, '', location.pathname + location.search);
+    say(counted ? 'Vizitele din acest browser se numără din nou.' : 'Vizitele din acest browser nu se mai numără.', true);
+  }
+  readMark();
+  addEventListener('hashchange', readMark);
+  function visit() { count('visit', source()); }
+  // A page that the browser only prepares in advance is not a visit yet.
+  if (document.prerendering) document.addEventListener('prerenderingchange', visit, { once: true });
+  else visit();
+
+  function pressed(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var link = e.target.closest('a');
+    if (!link) return;
+    if (link.protocol === 'mailto:') count('email_pressed');
+    else if (link.pathname === '/raport-exemplu.pdf') count('pdf_opened');
+  }
+  document.addEventListener('click', pressed);
+  document.addEventListener('auxclick', pressed);
+
+  var timer;
+  function copied() {
+    clearTimeout(timer);
+    copy.style.minWidth = copy.offsetWidth + 'px';
+    copy.textContent = 'Adresă copiată';
+    say('Adresă copiată');
+    timer = setTimeout(function () { copy.textContent = 'Copiază adresa'; say(''); }, 4000);
+  }
+  function refused() {
+    getSelection().selectAllChildren(address);
+    say('Adresa este selectată. O poți copia de aici.', true);
+  }
+  copy.addEventListener('click', function () {
+    count('address_copied');
+    try { navigator.clipboard.writeText(address.textContent).then(copied, refused); } catch (e) { refused(); }
+  });
+  copy.hidden = false;
+})();
+</script>
 </body>
 </html>
