@@ -58,7 +58,8 @@ section>h2{margin-bottom:32px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;list-style:none;padding:0;margin:0;counter-reset:s}
 .steps li{counter-increment:s}
 .steps li:before{content:counter(s);display:block;font-size:2.6rem;font-weight:700;line-height:1;color:#9aa8c4;margin-bottom:14px}
-.steps p,.two p{margin-top:8px;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.steps p,.two p,.three p{margin-top:8px;color:var(--soft)}
 .offer{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden}
 .offer>div{padding:36px 40px 40px}
 .free{background:var(--night);color:#fff}
@@ -75,8 +76,8 @@ footer{border-top:1px solid #33405f;margin-top:64px;padding-top:24px;font-size:.
 footer a{color:#fff}
 @media(max-width:820px){
  .brand{margin-bottom:40px}
- .cols,.steps,.offer,.two{grid-template-columns:1fr}
- .cols{gap:44px}.steps,.two{gap:32px}
+ .cols,.steps,.offer,.two,.three{grid-template-columns:1fr}
+ .cols{gap:44px}.steps,.two,.three{gap:32px}
  .win{max-width:340px}
  .sheet{padding:26px 22px 22px}
  .offer>div{padding:28px 24px 32px}
@@ -121,6 +122,15 @@ footer a{color:#fff}
   </div>
 
   <section>
+    <h2>De ce contează mai mult acum</h2>
+    <div class="three">
+      <div><h3>Bilanț nedepus sau lipsa contului</h3><p>Din 2026, o firmă poate deveni inactivă și dacă nu depune bilanțul în 5 luni de la termen sau dacă nu are cont de plăți în România ori la Trezorerie (Legea 239/2025).</p></div>
+      <div><h3>Facturi netrimise în e-Factura</h3><p>O regulă nouă, publicată pe 19 decembrie 2026: poate deveni inactivă și firma care trebuia să trimită facturi în e-Factura, dar nu a trimis niciuna trei luni la rând. ANAF o notifică înainte (OUG 54/2026).</p></div>
+      <div><h3>Rambursarea TVA a clientului tău</h3><p>Dacă un furnizor semnificativ e inactiv sau are codul de TVA anulat, cererea de rambursare a clientului poate ajunge la inspecție înainte de plată (Ordinul ANAF 1425/2026).</p></div>
+    </div>
+  </section>
+
+  <section>
     <h2>Cum funcționează</h2>
     <ol class="steps">
       <li><h3>Trimiți lista pe email</h3><p>Un export Excel din SAGA, WinMentor sau ce folosești. Furnizori, clienți sau ambele, maximum 300 de firme.</p></li>
@@ -152,7 +162,7 @@ footer a{color:#fff}
       <div><h3>Surse oficiale</h3><p>ANAF (plătitori de TVA, inactivi), bilanțurile publicate de Ministerul Finanțelor și portal.just.ro. ANAF și bilanțurile acoperă toată țara.</p></div>
       <div><h3>Dosare: nu toate instanțele</h3><p>O parte din instanțe s-au mutat pe portal.csm1909.ro și nu mai publică dosare noi pe portal.just.ro. Acoperim zona curților de apel București, Cluj, Iași, Ploiești și Alba Iulia. Fiecare raport spune ce instanțe lipsesc.</p></div>
       <div><h3>Dosare: ultimii 3 ani</h3><p>Portalul arată doar dosarele aflate pe rol și pe cele ieșite de pe rol în ultimii 3 ani. Cele mai vechi nu apar.</p></div>
-      <div><h3>Datorii la ANAF: nu</h3><p>Nu verificăm obligațiile fiscale restante ale firmelor.</p></div>
+      <div><h3>Datorii la ANAF: nu</h3><p>Nu verificăm obligațiile fiscale restante ale firmelor, nici cele de TVA, deși și ele pot conta la o rambursare.</p></div>
     </div>
   </section>
 
