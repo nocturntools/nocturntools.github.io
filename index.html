@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alertă furnizori pentru cabinete de contabilitate | Nocturn Tools</title>
 <meta name="description" content="Trimiți o listă de firme și primești un raport cu cele inactive, cu TVA anulat, cu capitaluri negative sau cu dosare. Primul raport este gratuit.">
+<link rel="canonical" href="https://nocturntools.ro/">
 <meta property="og:title" content="Trimiți lista de firme. Primești înapoi cele cu probleme.">
 <meta property="og:description" content="ANAF, bilanțuri și portal.just.ro, într-un singur raport pentru cabinetul tău. Primul este gratuit.">
 <meta property="og:url" content="https://nocturntools.ro/">
@@ -148,6 +149,7 @@ footer a{color:#fff}
         <tr><td><span class="dot" style="background:#9aa8c4"></span>Exemplu Epsilon SRL</td><td>Fără bilanț pe 2025</td><td>Firma poate fi declarată inactivă. Afli din timp și îi ceri recipisa de depunere.</td></tr>
       </tbody>
     </table>
+    <p class="more"><a href="/verificare-furnizori-inactivi/">Cum verifici singur un furnizor, pas cu pas</a></p>
     <p class="more"><a href="/raport-exemplu.pdf">Vezi un raport complet (PDF, 4 pagini)</a></p>
   </div>
 
@@ -244,6 +246,7 @@ footer a{color:#fff}
     if (/(^|\.)(facebook\.com|fb\.com)$|^com\.facebook\./.test(host)) return 'facebook';
     if (/^(www\.)?google\.[a-z]{2,3}(\.[a-z]{2})?$|^com\.google\.android\.googlequicksearchbox$/.test(host)) return 'google';
     if (host === 'images.nocturntools.ro') return 'images';
+    if (host === location.hostname && /\/verificare-furnizori-inactivi\//.test(document.referrer)) return 'guide';
     if (host && host !== location.hostname) return 'other';
     // The Facebook app often hides where the visit came from, but marks the link.
     return /[?&]fbclid=/.test(location.search) || /\bFBA[NV]\//.test(navigator.userAgent) ? 'facebook' : 'direct';
